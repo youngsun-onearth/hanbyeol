@@ -1,0 +1,23 @@
+import { chromium } from 'playwright-core'
+const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] })
+try {
+  const page = await browser.newPage()
+  page.on('console', m => { if (m.type() === 'error') console.log('console:', m.text()) })
+  page.on('pageerror', e => console.log('pageerror:', e.message))
+  page.on('worker', w => w.on('console', m => console.log('worker:', m.text())))
+  await page.goto(process.env.WATER_URL || 'http://localhost:5177/?page=snow')
+  await page.locator('#snow-start').click()
+  await page.waitForFunction(() => /사람 윤곽 인식|손 [0-2]|다시 시도/.test(document.querySelector('.snow-tracking').textContent), { timeout: 60000 })
+  console.log(await page.locator('.snow-tracking').innerText())
+  console.log(await page.locator('#snow-message').innerText())
+  await page.waitForTimeout(2000)
+  console.log('button:', await page.locator('#snow-start').innerText())
+  if (await page.locator('#snow-start').innerText() !== '카메라 끄기') throw Error('Camera did not stay active')
+  await page.locator('#snow-start').click()
+  if (await page.locator('.snow-tracking').innerText() !== '카메라 꺼짐') throw Error('Stop failed')
+  await page.locator('#snow-start').click()
+  await page.waitForFunction(() => /손 [0-2]/.test(document.querySelector('.snow-tracking').textContent), { timeout: 60000 })
+  await page.waitForTimeout(5000)
+  if (await page.locator('#snow-start').innerText() !== '카메라 끄기') throw Error('Restart failed')
+  console.log('PASS: camera start, inference, stop, restart, sustained inference')
+} finally { await browser.close() }

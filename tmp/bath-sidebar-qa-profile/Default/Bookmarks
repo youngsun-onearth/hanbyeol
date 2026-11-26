@@ -1,0 +1,127 @@
+{
+   "checksum": "d2ac625c1f60b09523f69ea7f45027e6",
+   "roots": {
+      "bookmark_bar": {
+         "children": [ {
+            "date_added": "13246964723274169",
+            "date_last_used": "0",
+            "guid": "9f8cd66a-a2f3-4895-92e5-235c0c474edc",
+            "id": "7",
+            "name": "위메프-특가",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "https://front.wemakeprice.com/affiliate/bridge?channelId=1000047&affiliateExtraNo=bookmark",
+            "visit_count": 0
+         }, {
+            "date_added": "13246964724427914",
+            "date_last_used": "0",
+            "guid": "b0e17d8c-024e-40e0-999c-b99c46ba10d2",
+            "id": "8",
+            "name": "쿠팡!",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "https://coupa.ng/bpONmD",
+            "visit_count": 0
+         }, {
+            "date_added": "13260258710010161",
+            "date_last_used": "0",
+            "guid": "4485f390-29db-4601-bcec-995ed7a75224",
+            "id": "9",
+            "name": "하프클럽-패션전문몰 NO.1",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "http://gate.halfclub.com/?site_cd=1&type=Home&partnerid=h_zum_d2",
+            "visit_count": 0
+         } ],
+         "date_added": "13438876733882099",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "0bc5d13f-2cba-5d74-951f-3f233fe6c908",
+         "id": "1",
+         "name": "즐겨찾기 모음",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "other": {
+         "children": [ {
+            "date_added": "13205230470870245",
+            "date_last_used": "0",
+            "guid": "6e3caaab-1f06-43e1-8c9e-1ada9121f018",
+            "id": "10",
+            "name": "세명대학교 포탈시스템",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "http://setopia.semyung.ac.kr/main/index.jsp",
+            "visit_count": 0
+         }, {
+            "date_added": "13246964723229289",
+            "date_last_used": "0",
+            "guid": "173cb9d8-056a-45f4-8a5d-8cb61a29785d",
+            "id": "11",
+            "name": "위메프-특가",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "https://front.wemakeprice.com/affiliate/bridge?channelId=1000047&affiliateExtraNo=bookmark",
+            "visit_count": 0
+         }, {
+            "date_added": "13246964724390019",
+            "date_last_used": "0",
+            "guid": "4860308f-2620-4db7-8150-2cada43eaa9b",
+            "id": "12",
+            "name": "쿠팡!",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "https://coupa.ng/bpONmD",
+            "visit_count": 0
+         }, {
+            "date_added": "13260258709944336",
+            "date_last_used": "0",
+            "guid": "823b9650-c901-4dcd-bb72-fd48991843c5",
+            "id": "13",
+            "name": "하프클럽-패션전문몰 NO.1",
+            "show_icon": false,
+            "source": "import_fre",
+            "type": "url",
+            "url": "http://gate.halfclub.com/?site_cd=1&type=Home&partnerid=h_zumlike_w1",
+            "visit_count": 0
+         } ],
+         "date_added": "13438876733882099",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "82b081ec-3dd3-529c-8475-ab6c344590dd",
+         "id": "2",
+         "name": "다른 즐겨찾기",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "synced": {
+         "children": [  ],
+         "date_added": "13438876733882099",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "4cf2e351-0e85-532b-bb37-df045d8f8d0f",
+         "id": "3",
+         "name": "모바일 즐겨찾기",
+         "source": "unknown",
+         "type": "folder"
+      },
+      "workspaces_v2": {
+         "children": [  ],
+         "date_added": "13438876733882099",
+         "date_last_used": "0",
+         "date_modified": "0",
+         "guid": "75aa6670-344f-549d-b742-660f029506ab",
+         "id": "5",
+         "name": "작업 영역",
+         "source": "unknown",
+         "type": "folder"
+      }
+   },
+   "version": 1
+}

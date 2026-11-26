@@ -1,0 +1,17 @@
+﻿:root { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #fff; color: #78582e; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+.sketch-page { --nav-height: calc(70px + env(safe-area-inset-top)); height: 100svh; position: relative; overflow: hidden; background: #fff; cursor: none; user-select: none; -webkit-user-select: none; }
+.magnetic-board { position: absolute; width: min(100vw, calc((100svh - var(--nav-height)) * 1467 / 1072)); aspect-ratio: 1467 / 1072; left: 50%; top: calc((100svh + var(--nav-height)) / 2); transform: translate(-50%, -50%); }
+.board-photo { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.drawing-surface { position: absolute; left: 22.55%; top: 23.9%; width: 55.7%; height: 46.7%; clip-path: polygon(5% 0, 93% 0, 96% 2%, 97% 6%, 100% 91%, 99% 96%, 96% 100%, 6% 100%, 1% 97%, 0 92%, 4% 8%); }
+#magnet-screen { display: block; width: 100%; height: 100%; background: transparent; touch-action: none; cursor: none; }
+.eraser-track { position: absolute; left: 12.5%; top: 82.2%; width: 77%; height: 11%; pointer-events: none; }
+#erase { position: absolute; left: 84%; top: 0; width: 11%; height: 100%; border: 0; border-radius: 50%; padding: 0; background: transparent; cursor: pointer; pointer-events: auto; }
+#erase:hover { box-shadow: 0 0 15px #fff5; }
+#erase:focus-visible { outline: 2px solid #7e741f; outline-offset: 3px; }
+#erase:disabled { cursor: wait; }
+.magnet-pen { position: fixed; width: clamp(150px, 21vw, 300px); aspect-ratio: 3; transform: translate(-3%, -50%) rotate(25deg); transform-origin: 3% 50%; z-index: 30; pointer-events: none; opacity: 0; filter: drop-shadow(3px 7px 3px #65512532); }
+.magnet-pen.visible { opacity: 1; }
+.magnet-pen.drawing { filter: drop-shadow(1px 2px 1px #65512545); }
+.magnet-pen img { width: 100%; height: 100%; display: block; object-fit: contain; }

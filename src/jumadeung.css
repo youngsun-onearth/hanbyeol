@@ -1,0 +1,9 @@
+﻿.jumadeung-body { margin:0; overflow:hidden; background:#111; cursor:auto; }
+.jumadeung-page { position:fixed; inset:0; overflow:hidden; cursor:auto; }
+.jumadeung-page video,.jumadeung-page canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
+.jumadeung-page video { object-fit:cover; transform:scaleX(-1); }
+.jumadeung-page canvas[hidden] { display:none; }
+.scan-save { display:none; position:absolute; right:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:2; width:48px; height:48px; align-items:center; justify-content:center; border:1px solid #a4ff3960; border-radius:50%; background:#111c; color:#A4FF39; cursor:pointer; }
+.jumadeung-page[data-mode='photo'] .scan-save { display:flex; }
+.scan-save:hover { background:#253614; }
+.scan-save:focus-visible { outline:2px solid #A4FF39; outline-offset:4px; }

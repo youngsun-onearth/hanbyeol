@@ -1,0 +1,8 @@
+﻿const fs=require('fs'),p='tmp/water-browser/kirby-target-check.mjs';let s=fs.readFileSync(p,'utf8');s=s.replace(" assert.deepEqual(errors,[])", ` await page.locator('.kirby-restore').click()
+ await page.setViewportSize({width:390,height:844})
+ await page.evaluate(()=>document.querySelector('.kirby-stage').dispatchEvent(new PointerEvent('pointermove',{bubbles:true,pointerType:'touch',clientX:123,clientY:234})))
+ assert.equal(await page.locator('.kirby-aim').evaluate(e=>e.style.left),'123px')
+ assert.equal(await page.locator('.kirby-aim').evaluate(e=>e.style.top),'234px')
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+ await page.screenshot({path:'tmp/kirby-pixel-mobile.png'})
+ assert.deepEqual(errors,[])`);fs.writeFileSync(p,s)

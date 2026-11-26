@@ -1,0 +1,16 @@
+﻿.kirby-body { margin:0; background:#21112c; font-family:system-ui,sans-serif; color:#fff; }
+.kirby-stage { position:fixed; inset:0; overflow:hidden; background:radial-gradient(ellipse at 50% 45%,#805775,#30253d 76%); touch-action:none; }
+.kirby-stage video,.kirby-person,.kirby-background,.kirby-3d { position:absolute; inset:0; width:100%; height:100%; }
+.kirby-stage video { object-fit:cover; transform:scaleX(-1); }
+.kirby-person,.kirby-background,.kirby-3d { pointer-events:none; }
+.kirby-3d canvas { display:block; width:100%; height:100%; }
+.kirby-aim { position:absolute; left:50%; top:50%; width:30px; height:30px; transform:translate(-50%,-50%); pointer-events:none; z-index:4; }
+.kirby-aim:before,.kirby-aim:after { content:''; position:absolute; left:50%; top:50%; background:#fff4b8; transform:translate(-50%,-50%); box-shadow:0 0 0 2px #44263c; }
+.kirby-aim:before { width:30px; height:2px; }.kirby-aim:after { height:30px; width:2px; }
+.kirby-intro { position:absolute; left:50%; top:40%; transform:translate(-50%,-50%); width:min(440px,calc(100% - 60px)); text-align:center; padding:30px 22px; border:4px solid #ffc9e7; outline:3px solid #682342; background:#32182ce8; box-shadow:6px 6px #0005; box-sizing:border-box; }
+.kirby-intro[hidden] { display:none; }.kirby-intro span { color:#ffccdd; font-size:10px; letter-spacing:.15em; font-weight:800; }.kirby-intro h1 { margin:8px 0; font-size:clamp(52px,12vw,86px); line-height:1.2; letter-spacing:.06em; color:#ffd4e4; -webkit-text-stroke:2px #a5285a; text-shadow:3px 4px #7c1849; }.kirby-intro p { font-size:14px; }.kirby-intro button { display:block; margin:22px auto 12px; padding:14px 23px; border:3px solid #fff1d1; color:#8c2053; background:#ffbad3; box-shadow:4px 4px #a93069; font-weight:900; cursor:pointer; }.kirby-intro small { color:#ffdfeb; font-size:11px; }
+.kirby-hud { position:absolute; left:0; right:0; bottom:0; height:clamp(90px,20vh,180px); padding-bottom:env(safe-area-inset-bottom); background:#772647; box-sizing:content-box; pointer-events:auto; }
+.kirby-hud canvas { width:100%; height:100%; display:block; image-rendering:pixelated; image-rendering:crisp-edges; }
+.kirby-status { position:absolute; right:16px; top:18px; max-width:50%; padding:7px 12px; font-size:11px; font-weight:700; color:#fff9e5; text-shadow:0 1px 2px #000; background:#34233ac0; border:2px solid #ffc6e1; pointer-events:none; }.kirby-status:empty { display:none; }
+.kirby-restore { position:absolute; right:16px; bottom:calc(clamp(90px,20vh,180px) + env(safe-area-inset-bottom) + 12px); z-index:5; border:3px solid #963457; background:#fff5d6; color:#802447; padding:8px 12px; box-shadow:3px 3px #ffc8e4; font-weight:900; cursor:pointer; }.kirby-restore[hidden] { display:none; }
+@media(max-width:600px) { .kirby-status { top:70px; max-width:80%; font-size:10px; }.kirby-hud { height:90px; }.kirby-restore { bottom:calc(102px + env(safe-area-inset-bottom)); } }

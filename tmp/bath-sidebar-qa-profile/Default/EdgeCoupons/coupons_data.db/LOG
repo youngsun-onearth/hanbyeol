@@ -1,0 +1,5 @@
+2026/11/11-22:19:01.115 56e4 Creating DB C:\Users\gram17\Desktop\code\tmp\bath-sidebar-qa-profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/11-22:19:01.223 56e4 Reusing MANIFEST C:\Users\gram17\Desktop\code\tmp\bath-sidebar-qa-profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/11-22:19:04.140 6470 Level-0 table #5: started
+2026/11/11-22:19:04.154 6470 Level-0 table #5: 683273 bytes OK
+2026/11/11-22:19:04.164 6470 Delete type=0 #3

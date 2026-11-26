@@ -1,0 +1,13 @@
+﻿.rubber-body { margin: 0; background: #171820; color: white; font-family: system-ui, sans-serif; }
+.rubber-page { position: fixed; inset: 0; overflow: hidden; background: radial-gradient(circle at 50% 35%, #48414b, #171820 70%); }
+.rubber-page video { display: none; }
+.rubber-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.rubber-page header { position: absolute; top: 100px; left: 6vw; text-shadow: 0 2px 16px #000a; pointer-events: none; }
+.rubber-page header small { letter-spacing: .2em; font-weight: 700; font-size: 11px; color: #ffd3b4; }
+.rubber-page h1 { margin: 8px 0; font-size: clamp(36px, 5vw, 68px); letter-spacing: -.06em; }
+.rubber-page p { line-height: 1.7; font-size: 14px; color: #ffffffdd; }
+.rubber-panel { position: absolute; bottom: max(30px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 20px; padding: 10px 10px 10px 20px; border: 1px solid #ffffff33; background: #16141cbb; backdrop-filter: blur(15px); border-radius: 18px; box-shadow: 0 8px 40px #0004; }
+.rubber-status { font-size: 13px; white-space: nowrap; }
+.rubber-panel button { border: 0; border-radius: 12px; background: #ffd3b4; color: #342022; padding: 13px 18px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.rubber-panel button:disabled { opacity: .6; }
+@media(max-width:600px) { .rubber-page header { top: 85px; left: 22px; } .rubber-page h1 { font-size: 36px; } .rubber-panel { width: calc(100% - 48px); box-sizing: border-box; justify-content: space-between; gap: 8px; } .rubber-status { white-space: normal; font-size: 12px; } }

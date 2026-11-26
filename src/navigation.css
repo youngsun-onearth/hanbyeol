@@ -1,0 +1,11 @@
+﻿.page-navigation { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 16px; z-index: 100; font-family: system-ui, sans-serif; }
+.menu-toggle { display: flex; align-items: center; gap: 10px; border: 1px solid #ffffff30; border-radius: 14px; padding: 10px 14px; background: #171b20eF; color: white; box-shadow: 0 5px 24px #0003; cursor: pointer; font-size: 13px; }
+.menu-toggle strong { padding-left: 10px; border-left: 1px solid #ffffff35; font-size: 13px; }
+.menu-icon { font-size: 19px; line-height: 1; }
+.page-tabs { position: absolute; top: calc(100% + 8px); left: 0; width: 220px; max-height: min(70vh, 620px); overflow-y: auto; padding: 7px; border: 1px solid #ffffff25; border-radius: 16px; background: #171b20f5; box-shadow: 0 12px 40px #0005; backdrop-filter: blur(18px); }
+.page-tabs[hidden] { display: none; }
+.page-tabs a { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; color: #ddd; text-decoration: none; font-size: 13px; }
+.page-tabs a span:first-child { font-size: 20px; }
+.page-tabs a:hover, .page-tabs a[aria-current='page'] { background: #ffffff20; color: white; }
+.menu-toggle:focus-visible, .page-tabs a:focus-visible { outline: 2px solid #a9d9ff; outline-offset: 2px; }
+.wrap > header, .fire-page > header { top: calc(87px + env(safe-area-inset-top)); }

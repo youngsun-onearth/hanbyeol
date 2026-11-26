@@ -1,0 +1,4 @@
+Built-in image_gen edit; source: user's attached cloud reference.
+Transparent PNG asset: public/snow-cloud.png
+
+Edit target: the user's attached blue-gray cumulus cloud image. Create a clean transparent PNG cutout of this same single cloud, retaining its billowing silhouette, realistic soft white sunlit top and blue-gray shading underneath. Remove the checkerboard background and stock watermark/text marks. No scenery, no frame, no text, no new objects. Feather only the cloud's natural wispy edge; keep the cloud detailed and fully visible with minimal transparent margin. This will be the cloud sprite for the local Snow camera interaction app.

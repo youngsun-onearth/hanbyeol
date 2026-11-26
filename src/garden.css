@@ -1,0 +1,39 @@
+﻿:root { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #f7ffe7; background: #85a54a; -webkit-font-smoothing: antialiased; }
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+.garden-page { height: 100svh; overflow: hidden; position: relative; background: #85a54a; touch-action: none; cursor: crosshair; }
+#meadow, #blossoms { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#blossoms { z-index: 2; pointer-events: none; }
+.garden-page { user-select: none; -webkit-user-select: none; }
+.garden-sword { position: fixed; width: clamp(70px, 10vw, 110px); height: auto; aspect-ratio: 160 / 326; transform: translate(-50%, -3%) rotate(var(--sword-tilt, 25deg)); transform-origin: 50% 3%; z-index: 20; pointer-events: none; visibility: hidden; filter: drop-shadow(4px 7px 0 #17372a45); }
+.garden-sword svg { display: block; width: 100%; height: 100%; overflow: visible; image-rendering: pixelated; }
+.cutting .garden-sword { visibility: visible; }
+.cutting, .cutting .pig { cursor: none; }
+.pig-stage { --size: min(25vw, 29vh, 230px); position: absolute; width: var(--size); height: calc(var(--size) * 1.5); left: 50%; top: 59%; transform: translate(-50%, -50%); perspective: 850px; pointer-events: none; }
+.pig { position: relative; display: block; border: none; background: none; padding: 0; width: 100%; height: 100%; cursor: pointer; pointer-events: auto; transform-style: preserve-3d; -webkit-tap-highlight-color: transparent; }
+.pig:focus-visible { outline: 3px dashed #fffbc0; outline-offset: 12px; }
+.voxel { position: absolute; display: block; width: var(--edge); height: var(--edge); transform-style: preserve-3d; }
+.voxel-face { position: absolute; display: block; width: 100%; height: 100%; backface-visibility: hidden; image-rendering: pixelated; background: #dc8c9b; background-image: linear-gradient(90deg, #edacb228 25%, transparent 25% 75%, #b9657a20 75%), linear-gradient(#eaa5ad30 25%, transparent 25% 75%, #c5788626 75%); background-size: 43% 39%, 37% 47%; }
+.voxel-face.front { transform: translateZ(calc(var(--edge) / 2)); }
+.voxel-face.back { transform: rotateY(180deg) translateZ(calc(var(--edge) / 2)); filter: brightness(.68); }
+.voxel-face.left { transform: rotateY(-90deg) translateZ(calc(var(--edge) / 2)); filter: brightness(.8); }
+.voxel-face.right { transform: rotateY(90deg) translateZ(calc(var(--edge) / 2)); filter: brightness(.75); }
+.voxel-face.top { transform: rotateX(90deg) translateZ(calc(var(--edge) / 2)); filter: brightness(1.13); }
+.voxel-face.bottom { transform: rotateX(-90deg) translateZ(calc(var(--edge) / 2)); filter: brightness(.63); }
+.pig-head { --edge: var(--size); left: 0; top: 0; z-index: 3; transform: rotateX(-9deg); }
+.pig-body { --edge: calc(var(--size) * .63); left: 18.5%; top: 48%; transform: translateZ(calc(var(--size) * -.2)) rotateX(-9deg); }
+.leg { --edge: calc(var(--size) * .18); top: 83%; }
+.leg .front { background-color: #c77989; box-shadow: inset 0 -8px #92556b; }
+.leg-front-left { left: 19%; transform: translateZ(calc(var(--size) * .13)); }
+.leg-front-right { right: 19%; transform: translateZ(calc(var(--size) * .13)); }
+.leg-back-left { left: 22%; top: 78%; transform: translateZ(calc(var(--size) * -.35)); }
+.leg-back-right { right: 22%; top: 78%; transform: translateZ(calc(var(--size) * -.35)); }
+.pixel-eye { position: absolute; top: 36%; width: 24%; height: 13%; background: #eff4f7; overflow: hidden; }
+.eye-left { left: 0; }.eye-right { right: 0; }
+.pixel-pupil { position: absolute; height: 100%; width: 47%; background: #17171a; top: 0; }
+.eye-left .pixel-pupil { left: 4%; }.eye-right .pixel-pupil { right: 4%; }
+.snout { position: absolute; top: 61%; left: 23%; width: 54%; height: 25%; background: #df939f; border-top: calc(var(--size) * .022) solid #e7a2a9; border-bottom: calc(var(--size) * .025) solid #bd7182; box-shadow: 0 3px #c57a89; display: flex; justify-content: space-between; padding: 8% 9%; }
+.snout i { width: 24%; height: 100%; background: #a95365; box-shadow: inset -2px 0 #bf6377; }
+.pig-shadow { position: absolute; width: 112%; height: 17%; left: -6%; bottom: -1%; border-radius: 50%; background: #304d345e; filter: blur(3px); pointer-events: none; }
+@media (max-width: 600px) { .pig-stage { --size: min(36vw, 26vh, 190px); top: 58%; } }
+@media (max-height: 480px) { .pig-stage { --size: 27vh; top: 60%; } }

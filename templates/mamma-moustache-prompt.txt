@@ -1,0 +1,7 @@
+Tool: built-in image_gen.imagegen
+Mode: edit supplied moustache reference; num_last_images_to_include=1; transparent_background=true
+Final asset: public/mamma-moustache.webp (1024px wide, quality 92, alphaQuality 100)
+Original output: C:/Users/gram17/.codex/generated_images/01a1cf59-4b27-7a10-a5b5-597c8d1575a3/exec-d3850974-0715-4ac3-9b1d-45778659de46.png
+
+Exact prompt:
+Edit the supplied reference moustache image into a clean transparent PNG game overlay. Preserve the exact broad black handlebar moustache shape, realistic fine individual black hairs, central split, volume, and curled upward tips. Remove the white background, all stock watermarks/text and the bottom-right expand icon. Only the isolated moustache, centered, tight clean crop with a small transparent margin. No face, no skin, no additional objects, no shadow on a background. This asset will be attached to a person's philtrum in a webcam AR application.

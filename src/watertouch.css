@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; }
+.water-body { background: #071518; color: #edfcff; font-family: Inter, 'Segoe UI', sans-serif; overflow: hidden; }
+.water-page { position: fixed; inset: calc(70px + env(safe-area-inset-top)) 0 0; overflow: hidden; background: radial-gradient(ellipse at 50% 65%, #17454b, #061317 75%); }
+.water-page canvas { width: 100%; height: 100%; display: block; }
+.water-heading { position: absolute; top: 32px; left: 38px; pointer-events: none; text-shadow: 0 2px 18px #0008; }
+.water-heading small { font-size: 10px; letter-spacing: .28em; color: #a9d1d4; }
+.water-heading h1 { font-size: clamp(30px, 5vw, 54px); margin: 6px 0; font-weight: 400; letter-spacing: -.05em; }
+.water-heading p { font-size: 13px; color: #c6e2e5; margin: 0; }
+.water-controls { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(540px, calc(100% - 32px)); padding: 18px 22px; border: 1px solid #c5faff26; border-radius: 22px; background: #061a20c9; backdrop-filter: blur(20px); text-align: center; box-shadow: 0 10px 50px #0003; }
+.water-controls p { font-size: 12px; line-height: 1.7; color: #bfdbde; margin: 0 0 12px; }
+.water-controls button { border: 1px solid #d1ffff55; border-radius: 30px; padding: 11px 24px; background: #d2f7f0; color: #123436; font: inherit; font-size: 13px; cursor: pointer; }
+.water-controls button:disabled { opacity: .55; cursor: wait; }
+.water-controls button:focus-visible { outline: 3px solid #70d9ed; outline-offset: 4px; }
+.water-status { position: absolute; right: 30px; top: 36px; border: 1px solid #ffffff24; padding: 9px 14px; border-radius: 30px; font-size: 11px; background: #071d2477; }
+@media(max-width:600px) { .water-heading { top: 24px; left: 20px; } .water-heading p { max-width: 200px; line-height: 1.7; } .water-status { top: 28px; right: 16px; } }

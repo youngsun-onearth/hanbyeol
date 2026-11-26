@@ -1,0 +1,5 @@
+2026/11/05-20:14:38.923 53f0 Creating DB C:\Users\gram17\Desktop\code\tmp\claw-edge-qa\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/05-20:14:39.426 53f0 Reusing MANIFEST C:\Users\gram17\Desktop\code\tmp\claw-edge-qa\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/05-20:15:48.259 4060 Level-0 table #5: started
+2026/11/05-20:15:48.368 4060 Level-0 table #5: 683273 bytes OK
+2026/11/05-20:15:48.406 4060 Delete type=0 #3

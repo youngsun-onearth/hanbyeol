@@ -1,0 +1,42 @@
+.bath-page{--bath-rail:184px}
+#bath-scene{right:var(--bath-rail)}
+.bath-facilities{left:auto;right:14px;top:82px;bottom:150px;transform:none;width:156px;max-width:none;display:flex;flex-direction:column;gap:10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:3px 4px 8px}
+.bath-facilities article{flex:0 0 auto;display:grid;grid-template-columns:28px 1fr;align-items:center;gap:9px;padding:13px 10px;border-radius:16px;background:#fffaf0c2;backdrop-filter:blur(12px);box-shadow:0 3px 12px #41645a12}
+.bath-facilities .facility-icon{font-size:21px;height:auto;text-align:center}
+.bath-facilities h2{font-size:12px;margin:0;white-space:nowrap}
+.bath-facilities button{grid-column:1/-1;width:100%;padding:10px 6px;font-size:11px}
+.bath-heading{left:24px;top:18px}
+#bath-exit,#bath-action,.bath-notice{left:calc((100% - var(--bath-rail))/2)}
+#bath-exit{bottom:28px;padding:12px 26px}
+#bath-action{bottom:80px}
+.bath-keys{right:calc(var(--bath-rail) + 24px);bottom:28px}
+#bath-joystick{left:24px;bottom:24px}
+@media(max-width:900px){
+  .bath-page{--bath-rail:142px}
+  .bath-facilities{right:8px;width:126px;top:78px;bottom:28px;gap:8px}
+  .bath-facilities article{padding:11px 8px;grid-template-columns:23px 1fr;gap:7px}
+  .bath-facilities h2{font-size:11px}
+  #bath-action{bottom:78px}#bath-exit{bottom:26px}
+  #bath-joystick{left:16px;bottom:22px}
+}
+@media(max-width:540px){
+  .bath-page{--bath-rail:100px}
+  .bath-facilities{right:5px;width:91px;top:64px;bottom:20px;gap:7px;padding:2px 2px 8px}
+  .bath-facilities article{display:flex;flex-direction:column;gap:7px;padding:10px 5px;border-radius:13px}
+  .bath-facilities h2{font-size:10px;white-space:nowrap;margin:0}
+  .bath-facilities button{font-size:10px;min-height:38px;padding:8px 3px}
+  .bath-facilities .facility-icon{font-size:19px;line-height:1}
+  .bath-heading{left:13px;top:14px;gap:8px}.bath-heading h1{font-size:22px}
+  #bath-action{bottom:164px;max-width:calc(100% - var(--bath-rail) - 16px);padding:11px 12px;font-size:10px}
+  #bath-exit{bottom:112px;padding:10px 23px;font-size:11px}
+  #bath-joystick{width:82px;height:82px;left:14px;bottom:18px}
+  .joystick-knob{left:21px;top:21px;width:36px;height:36px}
+  .joystick-cross{font-size:53px}
+  .bath-notice{max-width:calc(100% - var(--bath-rail) - 12px);width:max-content;top:60px}
+}
+@media(max-height:650px) and (min-width:541px){
+  .bath-facilities{top:18px;bottom:18px;gap:6px}
+  .bath-facilities article{padding:8px;gap:6px}
+  .bath-facilities button{padding:7px 5px}
+}
+.bath-entry{padding:16px;overflow-y:auto;align-items:safe center}#bath-join{width:420px;max-width:100%;padding:22px 26px}#bath-join .entry-icon{font-size:30px}#bath-join h2{font-size:25px;margin:6px 0 16px}#avatar-preview{height:180px;display:flex;justify-content:center;margin:6px 0 8px;background:radial-gradient(ellipse at center,#d9e9da,transparent 70%);border-radius:18px}#avatar-options fieldset{border:0;padding:0;margin:0 0 13px;min-width:0;text-align:left}#avatar-options legend{font-size:12px;font-weight:800;margin-bottom:8px}#avatar-options .avatar-choices{display:flex;gap:7px;flex-wrap:wrap}#avatar-options .avatar-choice{position:relative;margin:0;cursor:pointer}#avatar-options input{position:absolute;opacity:0;width:1px;height:1px}#avatar-options .avatar-choice span{display:block;border:2px solid transparent;border-radius:9px;background:#e9ede2;padding:8px 9px;font-size:11px}#avatar-options .avatar-swatch span{width:35px;height:35px;background:var(--swatch);font-size:0;border-color:#fff8}#avatar-options input:checked+span{border-color:#416e62;box-shadow:0 0 0 2px #fff9eb,0 0 0 3px #416e62}#avatar-options input:focus-visible+span{outline:3px solid #d29b52;outline-offset:3px}@media(max-width:480px){#bath-join{padding:18px 20px}.bath-entry{padding:10px}#avatar-options .avatar-choice span{padding:8px;font-size:10px}#avatar-options .avatar-swatch span{font-size:0}}
