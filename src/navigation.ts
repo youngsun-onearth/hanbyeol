@@ -1,6 +1,6 @@
 ﻿import './navigation.css'
 
-const pages = [ ['hamworld', '🐹', 'HAM WORLD'], ['bubbles', '☁️', '뽁뽁이'], ['fire', '🔥', '불꽃'], ['dongri', '⭐', '슈'], ['garden', '🐷', '꽃밭'], ['sketchbook', '🎨', '스케치북'], ['typing', '⌨️', '타이핑'], ['claw', '🧸', '인형뽑기'], ['bath', '🛁', '목욕탕'], ['watertouch', '💧', 'WaterTouch'], ['snow', '❄️', 'Snow'], ['mamma', '🍕', 'Mamma Mia!'], ['rubber', '🫠', '고무 인간'], ['kirby', '⭐', 'KIRBY'], ['jumadeung', '◐', 'BLINK SCAN'], ['boxing', '🥊', 'BOXING'] ]
+const pages = [ ['seoul-invaders', '🚇', 'SEOUL INVADERS'], ['hamworld', '🐹', 'HAM WORLD'], ['bubbles', '☁️', '뽁뽁이'], ['fire', '🔥', '불꽃'], ['dongri', '⭐', '슈'], ['garden', '🐷', '꽃밭'], ['sketchbook', '🎨', '스케치북'], ['typing', '⌨️', '타이핑'], ['claw', '🧸', '인형뽑기'], ['bath', '🛁', '목욕탕'], ['watertouch', '💧', 'WaterTouch'], ['snow', '❄️', 'Snow'], ['mamma', '🍕', 'Mamma Mia!'], ['rubber', '🫠', '고무 인간'], ['kirby', '⭐', 'KIRBY'], ['jumadeung', '◐', 'BLINK SCAN'], ['boxing', '🥊', 'BOXING'] ]
 export function mountNavigation(page: string) {
   const navigationPages = [...pages, ['guestbook', '📝', '방명록']]
   const nav = document.createElement('nav')

@@ -1,0 +1,15 @@
+{
+  "tool": "Built-in image_gen (not CLI)",
+  "generated": "2026-12-03",
+  "assets": [
+    {
+      "file": "gallery-room.webp",
+      "prompt": "Use case: photorealistic-natural.\nAsset type: background photograph for an interactive puzzle guestbook website.\nPrimary request: a real, quiet, sunlit artist-run gallery, inspired by the user's reference of a physical puzzle installation. Generate the EMPTY exhibition room; the website will place its own interactive puzzle artwork on the wall.\nScene: wide straight-on view of a warm off-white plaster back wall, a shallow strip of exposed white ceiling beams and subtle track spotlights across the top 13%, and pale worn oak floorboards in perspective in the bottom 22%. The wall-floor junction is a straight horizontal line at 78% image height. Back wall fills full width, almost orthographic, no converging wall lines.\nComposition: 3:2 landscape photograph, completely bare back wall in the central 10%–90% width and 20%–70% height. A few loose large ivory cardboard jigsaw pieces with realistic thickness lie naturally on the floor near bottom corners only, keeping the middle wall absolutely empty.\nLighting: soft daylight with warm focused pools of light on wall, realistic contact shadows and subtle irregularities, low contrast tactile analogue architectural photography.\nMaterials: chalky painted plaster, aged white beams, light oak boards, thick paperboard puzzle pieces.\nConstraints: no artwork or puzzle pieces on the wall, no furniture, no people, no lettering, no logos, no UI, no frames. Not a 3D render, not a vector illustration. High-quality believable architectural photograph."
+    },
+    {
+      "file": "puzzle-materials.webp",
+      "prompt": "Use case: photorealistic-natural.\nAsset type: a square material texture atlas for clipping onto interactive jigsaw puzzle shapes in a gallery website.\nPrimary request: flat scanned tactile paper collage surfaces, FOUR equal quadrants, each completely filled edge to edge with one material. No gaps, no borders, no perspective, no separate objects, no letters, no logos.\nTop-left quadrant: warm ivory painted thick cardboard, tiny paper fibers and soft scuffs, subtle handmade chalk texture.\nTop-right quadrant: lightly weathered warm tan plywood grain, golden brown wood with faint horizontal grain, clear natural fine detail.\nBottom-left quadrant: layered muted indigo blue painted paper collage, faint torn paper seams and worn faded blue, predominantly mid light denim blue for readable dark type.\nBottom-right quadrant: dusty terracotta and ochre painted paper collage, tiny cream scraps and very subtle ink wear, predominantly light muted rust for dark text.\nLighting: evenly lit matte scanner lighting, no cast shadows or directional light. Real photographic microtexture, not vector, no flat digital gradients. Four texture squares touch at center. 1024x1024 square."
+    }
+  ],
+  "processing": "Resized and encoded to WebP with sharp for local Vite assets. The room is decorative; all guestbook pieces and text are live DOM/SVG elements."
+}

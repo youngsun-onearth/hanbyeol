@@ -1,0 +1,2 @@
+[functions.seoul-arrivals]
+verify_jwt = false
