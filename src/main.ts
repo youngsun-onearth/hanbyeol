@@ -2,9 +2,11 @@
 
 const selected = new URLSearchParams(location.search).get('page')
 const requested = selected === 'blinkscan' || selected === 'blink-scan' ? 'jumadeung' : selected
-const page = requested === 'boxing' || requested === 'jumadeung' || requested === 'kirby' || requested === 'rubber' || requested === 'mamma' || requested === 'snow' || requested === 'watertouch' || requested === 'fire' || requested === 'dongri' || requested === 'garden' || requested === 'sketchbook' || requested === 'typing' || requested === 'claw' || requested === 'bath' ? requested : 'bubbles'
+const page = requested === 'guestbook' || requested === 'hamworld' || requested === 'boxing' || requested === 'jumadeung' || requested === 'kirby' || requested === 'rubber' || requested === 'mamma' || requested === 'snow' || requested === 'watertouch' || requested === 'fire' || requested === 'dongri' || requested === 'garden' || requested === 'sketchbook' || requested === 'typing' || requested === 'claw' || requested === 'bath' ? requested : 'bubbles'
 async function bootstrap(){
-if (page === 'boxing') await import('./boxing.ts')
+if (page === 'guestbook') await import('./guestbook.ts')
+else if (page === 'hamworld') await import('./hamworld.ts')
+else if (page === 'boxing') await import('./boxing.ts')
 else if (page === 'jumadeung') await import('./jumadeung.tsx')
 else if (page === 'kirby') await import('./kirby.ts')
 else if (page === 'rubber') await import('./rubber.ts')

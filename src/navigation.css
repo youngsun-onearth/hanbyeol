@@ -9,3 +9,7 @@
 .page-tabs a:hover, .page-tabs a[aria-current='page'] { background: #ffffff20; color: white; }
 .menu-toggle:focus-visible, .page-tabs a:focus-visible { outline: 2px solid #a9d9ff; outline-offset: 2px; }
 .wrap > header, .fire-page > header { top: calc(87px + env(safe-area-inset-top)); }
+.guestbook-link { position: fixed; top: calc(12px + env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); z-index: 100; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border: 1px solid #ffffff30; border-radius: 14px; background: #171b20ef; color: #fff; font: 600 13px system-ui, sans-serif; text-decoration: none; box-shadow: 0 5px 24px #0003; backdrop-filter: blur(12px); }
+.guestbook-link:hover, .guestbook-link[aria-current='page'] { background: #30363e; border-color: #ffffff60; }
+.guestbook-link:focus-visible { outline: 2px solid #a9d9ff; outline-offset: 3px; }
+@media (max-width: 560px) { .page-navigation { left: 12px; max-width: calc(100% - 120px); } .menu-toggle { max-width: 100%; gap: 7px; padding: 10px; } .menu-toggle > span { flex-shrink: 0; } .menu-toggle strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-left: 7px; } .guestbook-link { right: 12px; padding-inline: 16px; } .page-tabs { max-width: calc(100vw - 24px); } }
