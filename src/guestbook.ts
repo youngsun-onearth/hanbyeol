@@ -3,6 +3,7 @@ import { guestbookClient, guestbookConfigurationError } from './supabase.ts'
 import { fetchGuestbookPage, guestbookPageSize, saveGuestbookEntry, sortGuestbookEntries, validateGuestbookInput } from './guestbook-data.ts'
 import type { GuestbookDraft, GuestbookEntry } from './guestbook-data.ts'
 import type { RealtimeChannel } from '@supabase/supabase-js'
+import { reportGuestbookFailure } from './guestbook-errors.ts'
 
 document.title = '방명록 · Little Pop Studio'
 document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#101214')
@@ -73,6 +74,7 @@ let queuedRefresh = false
 let pendingChanges: Map<string, GuestbookEntry | null> | null = null
 let retryDraft: GuestbookDraft | null = null
 let channel: RealtimeChannel | null = null
+let lastRealtimeStatus = ''
 
 function setFormStatus(message: string, error = false) {
   formStatus.textContent = message
@@ -153,9 +155,9 @@ async function loadEntries(reset = true) {
     loaded = true
     listStatus.textContent = ''
     render()
-  } catch {
+  } catch (error) {
     if (!stopped) {
-      listStatus.textContent = '방명록을 불러오지 못했어요. 연결을 확인한 뒤 다시 시도해 주세요.'
+      listStatus.textContent = reportGuestbookFailure(error, 'load')
       listStatus.classList.add('gb-error')
     }
   } finally {
@@ -190,8 +192,8 @@ form.addEventListener('submit', async event => {
     messageInput.value = ''
     element('gb-counter').textContent = '0 / 500'
     setFormStatus('메모를 붙였어요. 마음을 남겨주셔서 고마워요!')
-  } catch {
-    if (!stopped) setFormStatus('저장을 확인하지 못했어요. 입력한 내용은 남겨 두었으니 연결을 확인한 뒤 다시 시도해 주세요.', true)
+  } catch (error) {
+    if (!stopped) setFormStatus(`${reportGuestbookFailure(error, 'save')} 입력한 내용은 남겨 두었어요.`, true)
   } finally {
     submitting = false
     fields.disabled = false
@@ -216,8 +218,12 @@ function subscribe() {
       entries.delete(id)
       render()
     })
-    .subscribe(status => {
+    .subscribe((status, error) => {
       if (stopped) return
+      if (status !== lastRealtimeStatus && (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT')) {
+        reportGuestbookFailure(error ?? new Error(status === 'TIMED_OUT' ? 'timed out' : 'realtime connection failed'), 'realtime')
+      }
+      lastRealtimeStatus = status
       const live = status === 'SUBSCRIBED'
       connection.classList.toggle('gb-connected', live)
       connection.textContent = live ? '새로운 마음이 도착하면 여기에 바로 붙여 드려요.' : '실시간 연결을 다시 시도하고 있어요. 새로고침으로 새 글을 확인할 수 있어요.'

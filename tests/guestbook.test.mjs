@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createClient } from '@supabase/supabase-js'
 import { fetchGuestbookPage, guestbookPageSize, saveGuestbookEntry, sortGuestbookEntries, validateGuestbookInput } from '../src/guestbook-data.ts'
+import { getGuestbookFailure } from '../src/guestbook-errors.ts'
+import { normalizeSupabaseProjectUrl } from '../src/supabase-config.ts'
 
 function clientWithFetch(fetch) {
   return createClient('https://guestbook-test.supabase.co', 'sb_publishable_test_only', {
@@ -14,6 +16,28 @@ function json(value, status = 200) {
 }
 const draft = { id: '00000000-0000-4000-8000-000000000001', name: '방문자', message: '<script>인사</script>\n반가워요!' }
 const entry = { ...draft, created_at: '2026-12-03T01:02:03.123456+00:00' }
+
+test('a copied REST API URL produces valid database and realtime SDK paths', async () => {
+  for (const value of ['https://guestbook-test.supabase.co', 'https://guestbook-test.supabase.co/', ' https://guestbook-test.supabase.co/rest/v1 ', 'https://guestbook-test.supabase.co/rest/v1/']) {
+    const url = normalizeSupabaseProjectUrl(value)
+    assert.equal(url, 'https://guestbook-test.supabase.co')
+    let requestedPath
+    const client = createClient(url, 'sb_publishable_test_only', {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { fetch: async input => { requestedPath = new URL(String(input)).pathname; return json([]) } },
+    })
+    await fetchGuestbookPage(client)
+    assert.equal(requestedPath, '/rest/v1/guestbook_entries')
+    assert.equal(new URL(client.realtime.endpointURL()).pathname, '/realtime/v1/websocket')
+  }
+})
+
+test('URL normalization preserves custom base paths and rejects credentials or invalid URL inputs', () => {
+  assert.equal(normalizeSupabaseProjectUrl('https://example.com/supabase/rest/v1/'), 'https://example.com/supabase')
+  for (const value of ['', 'not a url', 'http://example.com', 'https://user:password@example.com', 'https://example.com/?apikey=test', 'https://example.com/#fragment']) {
+    assert.equal(normalizeSupabaseProjectUrl(value), null)
+  }
+})
 
 test('blank input and length limits are enforced before writing', () => {
   assert.ok(validateGuestbookInput(' \n', '안녕'))
@@ -72,4 +96,29 @@ test('wall order respects PostgreSQL microseconds and uses UUIDs for timestamp t
   const sameTime = { ...entry, id: 'z' }
   assert.deepEqual(sortGuestbookEntries([older, entry, sameTime]).map(note => note.id), ['z', entry.id, 'z'])
   assert.equal(sortGuestbookEntries([older, entry])[0], entry)
+})
+
+test('browser fetch failures and timeouts provide connection guidance', () => {
+  for (const error of [new TypeError('Failed to fetch'), new TypeError('Load failed'), new DOMException('The operation was aborted.', 'AbortError')]) {
+    const failure = getGuestbookFailure(error, 'save')
+    assert.equal(failure.diagnostic.kind, 'network')
+    assert.match(failure.message, /인터넷 연결/)
+  }
+})
+
+test('diagnostics distinguish configuration, permissions, and missing tables without exposing raw data', () => {
+  const cases = [
+    [{ message: 'Invalid API key: sb_publishable_example_private_value' }, 'authentication'],
+    [{ code: '42501', message: 'permission denied for table guestbook_entries' }, 'permission'],
+    [{ code: 'PGRST205', message: 'Could not find the table' }, 'schema'],
+  ]
+  for (const [error, kind] of cases) {
+    const failure = getGuestbookFailure(error, 'load')
+    assert.equal(failure.diagnostic.kind, kind)
+    assert.ok(!JSON.stringify(failure).includes(error.message))
+  }
+  const failure = getGuestbookFailure({ code: 'sb_publishable_do_not_print', message: 'visitor message', details: 'secret' }, 'save')
+  assert.equal(failure.diagnostic.code, undefined)
+  assert.ok(!JSON.stringify(failure).includes('visitor message'))
+  assert.ok(!JSON.stringify(failure).includes('secret'))
 })

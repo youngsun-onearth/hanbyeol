@@ -1,5 +1,14 @@
 # 최종 QA 대기 항목
 
+### 방명록 저장·조회 오류 진단 보완
+
+- 원인 확인: 사용자 Console의 `/rest/v1/realtime/v1/...` 경로와 배포 JS의 실제 URL pathname `/rest/v1/` 일치. 프로젝트 루트 대신 REST API URL을 SDK에 전달하여 서비스 경로가 중복됨.
+- 앞선 읽기 전용 진단은 배포 URL의 도메인만 추출하여 프로젝트 루트로 요청했으므로 HTTP 200/SDK 0행/Realtime SUBSCRIBED는 올바른 루트 주소의 결과였음. 원래 배포 URL 그대로의 성공 결과가 아니었으며 경로를 놓친 진단을 정정함. 테스트 글 INSERT는 수행하지 않음.
+- 프로젝트 URL 정규화로 끝의 `/rest/v1/`을 제거하도록 수정. 실제 SDK의 REST/Realtime 경로가 각각 `/rest/v1/guestbook_entries`, `/realtime/v1/websocket`인지 회귀 검사 추가. 사용자 GitHub 변수 수정/재배포와 실제 저장 결과는 확인 대기.
+- 중간 검사 완료: `npx tsc --noEmit`, 페이지 import 경로 검사, 방명록 관련 테스트 10개, `git diff --check` 통과.
+- 모든 오류를 동일한 메시지로 표시하던 부분을 연결/인증/권한/스키마/입력 오류 안내로 보완하고, 개발자 도구에는 원본 응답·키·글 내용 없이 오류 분류와 코드만 기록하도록 변경.
+- 실제 브라우저에서 오류 안내와 Console 진단 확인, 실제 저장 및 두 창 실시간 표시 검증, 변경 배포 후 재확인은 최종 QA 대기. 전체 빌드·브라우저 통합 검증 생략.
+
 ## Supabase 방명록 (2026-12-03)
 
 구현: 우상단 방명록 링크, `?page=guestbook`, 이름/내용 작성, 포스트잇 목록, 저장 직후 반영, Supabase Realtime INSERT/DELETE 수신, UUID 중복 제거/재시도, 24개 단위 조회, SQL/RLS/열별 권한, GitHub Actions 환경변수 연결. 설정 절차는 `SUPABASE-SETUP.md`, SQL은 `supabase/guestbook.sql` 참고.

@@ -39,6 +39,8 @@ SQL에는 RLS 활성화, 공개 조회/작성 정책, 열별 작성 권한, 최�
 
 프로젝트의 **Connect** 화면 또는 **Settings → Data API**에서 **Project URL**을 확인합니다. 형식은 `https://프로젝트ID.supabase.co`입니다. DB 연결 문자열이나 Dashboard 주소를 사용하지 마세요.
 
+**주소는 `.supabase.co`까지 입력합니다.** Data API의 REST 주소를 복사해 끝에 `/rest/v1/`이 붙어 있으면 그 부분을 지우세요. SDK가 서비스 경로를 추가하므로 그대로 사용하면 `/rest/v1/rest/v1/...` 또는 `/rest/v1/realtime/v1/...`로 요청하여 404/실시간 연결 실패가 발생합니다. 코드에도 이 REST 경로를 자동으로 제거하는 처리를 추가했습니다.
+
 **Settings → API Keys**에서 **Publishable key**(`sb_publishable_...`)를 복사합니다. 구형 프로젝트의 `anon` JWT 키도 지원합니다. `sb_secret_...`, `service_role`, DB 비밀번호, 개인 access token은 웹사이트에 입력하지 마세요.
 
 공개 키는 배포된 JavaScript에서 확인할 수 있는 값입니다. GitHub의 Secret으로 보관해도 프런트엔드 빌드에 주입하면 브라우저에 공개됩니다. 접근 제어는 1단계에서 적용한 DB 권한과 RLS로 처리합니다.
@@ -103,6 +105,7 @@ npm run dev
 
 | 화면/증상 | 확인할 항목 |
 | --- | --- |
+| 404와 WebSocket 실패가 함께 발생하며 주소에 `/rest/v1/realtime/v1/`이 보임 | GitHub Actions Variables의 `VITE_SUPABASE_URL`에서 `/rest/v1/`을 제거하고 워크플로 재실행 |
 | 연결을 준비 중이라는 안내, 작성 버튼 비활성 | GitHub Variables 두 값, 이름 철자, 변수 입력 후 재배포 여부 |
 | 조회/저장 실패 | 프로젝트 정상 동작 여부, URL과 키가 같은 프로젝트인지, SQL 실행 여부, Data API/public 노출 여부 |
 | 조회는 되지만 저장 실패 | INSERT 정책과 열별 권한이 SQL대로 적용되었는지 |
